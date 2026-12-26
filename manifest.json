@@ -1,0 +1,22 @@
+{
+  "name": "糖果衣橱 · AI 智能衣柜 + 场景穿搭助手",
+  "short_name": "糖果衣橱",
+  "description": "AI 智能衣柜 + 场景与天气联动穿搭助手",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFBF7",
+  "theme_color": "#FF8FB1",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
