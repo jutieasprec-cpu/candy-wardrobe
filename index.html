@@ -1564,13 +1564,18 @@
   /* Toast */
   .toast-stack {
     position: fixed;
-    top: 72px;
-    right: 18px;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 200;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
     pointer-events: none;
+  }
+  @media (max-width: 720px) {
+    .toast-stack { bottom: 78px; }
   }
   .toast {
     background: #3B2D39;
@@ -1666,6 +1671,281 @@
     .photo-slot { min-height: 175px; padding: 8px; }
     .slot-preview { height: 132px; }
   }
+
+  /* ==================== V2.0: BUILDER, CALENDAR, WASH, ANALYTICS, CUTOUT ==================== */
+  .checker-bg {
+    background-color: #FFFFFF;
+    background-image: linear-gradient(45deg, #F6EEF2 25%, transparent 25%),
+      linear-gradient(-45deg, #F6EEF2 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #F6EEF2 75%),
+      linear-gradient(-45deg, transparent 75%, #F6EEF2 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  }
+  .checker-bg img { object-fit: contain !important; padding: 6px; }
+  .cutout-bar {
+    background: linear-gradient(135deg, #F2FCF9, #FFF6FA);
+    border: 1.5px solid #D5EFE7;
+    border-radius: 16px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cutout-bar input[type="range"] {
+    width: 100%;
+    accent-color: var(--mint-deep);
+  }
+  .header-profile-btn {
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    color: var(--pink-deep);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+  }
+  .header-profile-btn:hover, .header-profile-btn.active {
+    background: var(--pink-soft);
+    border-color: var(--pink);
+  }
+
+  /* Clueless-style Outfit Builder */
+  .builder-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .carousel-rack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rack-row {
+    background: rgba(255,255,255,0.95);
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 88px 36px 1fr 36px auto;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.18s ease;
+  }
+  .rack-row.locked {
+    border-color: var(--taro);
+    background: linear-gradient(135deg, #FFFFFF, #F7F3FF);
+  }
+  .rack-row.empty-row { opacity: 0.65; }
+  .rack-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-sub);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .rack-label small { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+  .rack-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: #FFF9FC;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.15s ease;
+  }
+  .rack-arrow:hover { border-color: var(--pink); background: var(--pink-soft); color: var(--pink-deep); }
+  .rack-stage {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .rack-art {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+    background: #FFF9FC;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .rack-art img, .rack-art svg { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+  .rack-info { min-width: 0; flex: 1; }
+  .rack-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rack-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rack-tools { display: flex; flex-direction: column; gap: 5px; }
+  .lock-btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 5px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .lock-btn.on { background: var(--taro-soft); border-color: var(--taro); color: var(--taro-deep); }
+  .builder-preview-board {
+    background-color: #FFF9FC;
+    background-image: radial-gradient(#EED4E0 1.1px, transparent 1.1px);
+    background-size: 16px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 22px;
+    padding: 14px;
+    min-height: 210px;
+  }
+  .builder-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .builder-mini-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 6px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .builder-mini-card .art {
+    width: 100%;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .builder-mini-card .art img, .builder-mini-card .art svg { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+  .builder-mini-card span { display: block; font-size: 10.5px; font-weight: 700; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 7-day Forecast Strip */
+  .week-forecast {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .fc-day {
+    background: rgba(255,255,255,0.92);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 8px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .fc-day:hover, .fc-day.active { border-color: var(--sky); background: var(--sky-soft); }
+  .fc-day .dlabel { font-size: 11px; font-weight: 800; color: var(--text-sub); }
+  .fc-day .dico { font-size: 20px; margin: 2px 0; }
+  .fc-day .dtemp { font-size: 11.5px; font-weight: 800; }
+  .fc-day .drain { font-size: 10px; color: var(--sky-deep); }
+
+  /* Monthly Outfit Calendar */
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 11.5px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal-cell {
+    min-height: 82px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 5px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+  .cal-cell:hover { border-color: var(--pink); transform: translateY(-1px); }
+  .cal-cell.other-month { opacity: 0.36; }
+  .cal-cell.today { border-color: var(--pink); background: #FFF6FA; }
+  .cal-cell.worn { border-color: var(--mint); background: #F2FCF9; }
+  .cal-cell.planned { border-color: var(--taro); background: #F7F4FF; }
+  .cal-num { font-size: 11px; font-weight: 800; color: var(--text-sub); display: flex; justify-content: space-between; align-items: center; }
+  .cal-thumbs { display: flex; gap: 2px; flex-wrap: wrap; }
+  .cal-mini { width: 22px; height: 22px; border-radius: 5px; background: #FAF3F7; overflow: hidden; display: grid; place-items: center; }
+  .cal-mini img, .cal-mini svg { width: 100%; height: 100%; object-fit: contain; }
+  .cal-tag { font-size: 9.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-sub); margin-top: auto; }
+
+  /* Wash Basket & Analytics */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .kpi-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+  .kpi-val { font-size: 26px; font-weight: 800; color: var(--text); margin: 4px 0 2px; line-height: 1.1; }
+  .kpi-sub { font-size: 11px; color: var(--text-sub); }
+  .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bar-row { display: grid; grid-template-columns: 74px 1fr 44px; align-items: center; gap: 8px; font-size: 12px; }
+  .bar-track { height: 10px; background: #F5EBF0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FF8FB4, #B79CFF); }
+  .color-dist-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .color-dist-seg { height: 100%; cursor: pointer; transition: opacity 0.15s; }
+  .color-dist-seg:hover { opacity: 0.8; }
+  .wash-card {
+    background: #FFFFFF;
+    border: 1.5px solid #FAD9A6;
+    border-radius: 18px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wash-card.clean { border-color: #C9F1E4; }
+  .wash-dot {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .wash-dot.dirty { background: #FFF0D4; color: #9A5E00; border: 1px solid #FAD084; }
+  .wash-dot.soon { background: #FFECE4; color: #B54F29; }
+  .wash-dot.clean { background: var(--mint-soft); color: var(--mint-deep); }
+
+  @media (max-width: 960px) {
+    .builder-layout, .analytics-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .week-forecast { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .rack-row { grid-template-columns: 58px 30px 1fr 30px; gap: 6px; padding: 8px; }
+    .rack-tools { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; }
+    .rack-art { width: 54px; height: 54px; }
+    .cal-cell { min-height: 60px; padding: 3px; }
+    .cal-mini { width: 16px; height: 16px; }
+    .cal-tag { display: none; }
+    .week-forecast { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .m-nav-btn { padding: 6px 6px; font-size: 10.5px; }
+  }
 </style>
 </head>
 <body>
@@ -1692,13 +1972,15 @@
     </div>
 
     <nav class="nav-tabs" aria-label="主导航">
-      <button class="nav-tab active" data-view="recommend">✨ 穿搭助手</button>
-      <button class="nav-tab" data-view="wardrobe">👗 我的衣柜</button>
-      <button class="nav-tab" data-view="upload">📸 上传入库</button>
-      <button class="nav-tab" data-view="profile">🍬 风格档案</button>
+      <button class="nav-tab active" data-view="recommend">✨ 穿搭</button>
+      <button class="nav-tab" data-view="builder">🎨 拼搭</button>
+      <button class="nav-tab" data-view="wardrobe">👗 衣柜</button>
+      <button class="nav-tab" data-view="calendar">📅 日历</button>
+      <button class="nav-tab" data-view="upload">📸 入库</button>
     </nav>
 
     <div class="header-actions">
+      <button class="header-profile-btn" id="btnOpenProfile" data-view="profile" title="风格学习与身材档案">🍬 风格</button>
       <button class="icon-btn" id="btnOpenSettings" title="设置与备份" aria-label="设置与备份">⚙️</button>
     </div>
   </div>
@@ -1847,6 +2129,10 @@
         <p class="section-sub" id="outfitSubtitle">点击拼图中的任意单品，可随时替换为衣柜里其他衣服并重算得分</p>
       </div>
       <div class="row-wrap">
+        <label class="chip-select selected-mint" id="skipDirtyWrap" style="font-size:12px;padding:6px 11px;">
+          <input type="checkbox" id="chkSkipDirty" class="hidden" checked />
+          <span>🫧 跳过待洗单品</span>
+        </label>
         <button class="btn btn-soft btn-sm" id="btnShuffleOutfits">🔀 换一批搭配</button>
       </div>
     </div>
@@ -1890,8 +2176,15 @@
           <option value="newest">最新入库</option>
           <option value="wear">最常穿</option>
           <option value="warmth">保暖度从高到低</option>
+          <option value="cpw">单次成本低到高</option>
+        </select>
+        <select id="wWashFilter" class="select" style="width:122px;">
+          <option value="全部">全部状态</option>
+          <option value="clean">干净可穿</option>
+          <option value="dirty">🧺 待清洗</option>
         </select>
       </div>
+      <div class="row-wrap" id="wardrobeColorFilter" style="gap:5px;"></div>
       <div class="between" style="flex-wrap:wrap;gap:8px;">
         <div class="cat-tabs" id="wardrobeCatTabs"></div>
         <div class="row-wrap" id="wardrobeStats"></div>
@@ -1949,6 +2242,26 @@
         <div class="row-wrap">
           <button class="btn btn-mint btn-sm" id="btnRunAnalyze" style="flex:1;">🔍 智能识别并提取标签</button>
           <button class="btn btn-outline btn-sm" id="btnResetUploadForm">清空重填</button>
+        </div>
+
+        <!-- Client-side Background Removal Cutout Panel -->
+        <div class="cutout-bar hidden" id="cutoutPanel">
+          <div class="between">
+            <strong style="font-size:12.5px;color:var(--mint-deep);">🪄 一键智能去背抠图（离线可用）</strong>
+            <div class="seg-toggle">
+              <button type="button" class="seg-btn active" id="cutViewSideFront">正面</button>
+              <button type="button" class="seg-btn" id="cutViewSideBack">背面</button>
+            </div>
+          </div>
+          <div class="muted" style="font-size:11px;">仿 Libre Closet / Wardrobe：自动去除纯色/浅色床面或墙面背景，抠图后拼图卡片更干净！</div>
+          <div class="between" style="gap:8px;">
+            <span class="muted" style="font-size:11px;white-space:nowrap;">去背灵敏度 <strong id="cutSensVal">36</strong></span>
+            <input type="range" id="cutSensitivity" min="14" max="78" value="36" />
+          </div>
+          <div class="row-wrap">
+            <button type="button" class="btn btn-mint btn-xs" id="btnApplyCutout">✨ 执行去背抠图</button>
+            <button type="button" class="btn btn-outline btn-xs" id="btnRestoreOrigPhoto">↩ 恢复原图</button>
+          </div>
         </div>
 
         <div class="card-soft" style="font-size:12px;color:var(--text-sub);line-height:1.55;">
@@ -2027,6 +2340,18 @@
           <label class="field-label">风格标签</label>
           <div class="chip-group" id="fStyleChips"></div>
         </div>
+
+        <details class="card-soft" style="padding:10px 12px;">
+          <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text-sub);">➕ 更多信息（品牌 / 尺码 / 价格 / 洗护周期，选填）</summary>
+          <div class="form-grid-3 mt-8">
+            <div><label class="field-label" style="font-size:11px;">品牌</label><input id="fBrand" class="input" placeholder="如：优衣库" style="padding:7px 9px;font-size:12.5px;"/></div>
+            <div><label class="field-label" style="font-size:11px;">尺码</label><input id="fSize" class="input" placeholder="如：S / M / 38" style="padding:7px 9px;font-size:12.5px;"/></div>
+            <div><label class="field-label" style="font-size:11px;">价格 (¥)</label><input id="fPrice" type="number" min="0" class="input" placeholder="计算CPW" style="padding:7px 9px;font-size:12.5px;"/></div>
+            <div><label class="field-label" style="font-size:11px;">购买日期</label><input id="fPurchaseDate" type="date" class="input" style="padding:7px 9px;font-size:12px;"/></div>
+            <div><label class="field-label" style="font-size:11px;">几次后清洗</label><input id="fMaxWear" type="number" min="1" max="99" class="input" placeholder="默认自动" style="padding:7px 9px;font-size:12.5px;"/></div>
+            <div><label class="field-label" style="font-size:11px;">洗护备注</label><input id="fWashNote" class="input" placeholder="如：手洗/干洗" style="padding:7px 9px;font-size:12.5px;"/></div>
+          </div>
+        </details>
 
         <div class="between" style="flex-wrap:wrap;gap:10px;">
           <label class="chip-select" id="fFavToggle">
@@ -2170,15 +2495,156 @@
     </div>
   </section>
 
+  <!-- ==================== VIEW: 自由拼搭工坊 (Clueless 式) ==================== -->
+  <section id="view-builder" class="view-section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">🎨 分层自由拼搭工坊</h2>
+        <p class="section-sub">像《独领风骚》一样左右滑动每一层，锁定喜欢的单品再一键随机灵感</p>
+      </div>
+      <div class="row-wrap">
+        <button class="btn btn-soft btn-sm" id="btnBuilderRandom">🎲 智能随机搭配</button>
+        <button class="btn btn-outline btn-sm" id="btnBuilderUnlockAll">🔓 全部解锁</button>
+      </div>
+    </div>
+
+    <div class="builder-layout">
+      <div class="stack-md">
+        <div class="seg-toggle" style="align-self:flex-start;">
+          <button class="seg-btn active" id="builderModeSep">上装 + 下装</button>
+          <button class="seg-btn" id="builderModeDress">连衣裙主件</button>
+        </div>
+        <div class="carousel-rack" id="builderRack"></div>
+      </div>
+
+      <div class="card stack-md">
+        <div class="between" style="flex-wrap:wrap;">
+          <div style="font-weight:800;font-size:15px;">✨ 当前拼搭预览</div>
+          <span class="pill pill-pink" id="builderScorePill">契合 --%</span>
+        </div>
+
+        <div class="builder-preview-board">
+          <div class="builder-mini-grid" id="builderPreviewGrid"></div>
+        </div>
+
+        <div class="metrics-row" id="builderMetrics"></div>
+        <div class="info-block taro" id="builderHarmonyBox"></div>
+        <div class="info-block" id="builderAdviceBox"></div>
+        <div class="info-block warn hidden" id="builderWarnBox"></div>
+
+        <div>
+          <label class="field-label" style="font-size:12px;">给这套搭配起个名字</label>
+          <input id="builderOutfitName" class="input" placeholder="如：周末咖啡厅奶油风" />
+        </div>
+
+        <div class="row-wrap">
+          <button class="btn btn-primary btn-sm" id="btnBuilderSave">💖 保存灵感</button>
+          <button class="btn btn-taro btn-sm" id="btnBuilderSchedule">📅 排入日历</button>
+          <button class="btn btn-mint btn-sm" id="btnBuilderWearToday">👗 今天就穿</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: 日历 / 洗护 / 统计 ==================== -->
+  <section id="view-calendar" class="view-section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">📅 穿搭日历 · 洗护 · 数据洞察</h2>
+        <p class="section-sub">结合 7 天天气提前排期，自动追踪待洗衣物、单次成本与吃灰闲置预警</p>
+      </div>
+      <div class="seg-toggle">
+        <button class="seg-btn active" data-caltab="schedule">📅 日历排期</button>
+        <button class="seg-btn" data-caltab="wash">🧺 洗护篮 <span id="washBadgeNum"></span></button>
+        <button class="seg-btn" data-caltab="analytics">📊 衣柜统计</button>
+      </div>
+    </div>
+
+    <div id="calTabSchedule">
+      <div class="week-forecast" id="weekForecastBar"></div>
+      <div class="card">
+        <div class="cal-head">
+          <button class="btn btn-outline btn-xs" id="btnCalPrev">◀ 上月</button>
+          <strong style="font-size:15.5px;" id="calMonthTitle">2026年12月</strong>
+          <div class="row">
+            <button class="btn btn-soft btn-xs" id="btnCalToday">回到今天</button>
+            <button class="btn btn-outline btn-xs" id="btnCalNext">下月 ▶</button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="row-wrap mt-12 muted" style="font-size:11px;">
+          <span class="pill pill-mint" style="font-size:10.5px;">✓ 已穿着记录</span>
+          <span class="pill pill-taro" style="font-size:10.5px;">○ 待穿排期</span>
+          <span>点击任意日期可排入穿搭、标记已穿、评分或写 OOTD 笔记</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="calTabWash" class="hidden stack-md">
+      <div class="card">
+        <div class="between" style="flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h3 class="section-title" style="font-size:15.5px;">🧺 待清洗衣物清单</h3>
+            <p class="section-sub">标记“穿这套”或日历“已穿”后自动累计穿着次数，推荐时可一键跳过待洗单品</p>
+          </div>
+          <button class="btn btn-mint btn-sm" id="btnWashAll">🫧 一键全部洗完</button>
+        </div>
+        <div class="stack-sm" id="washDirtyList"></div>
+      </div>
+      <div class="card">
+        <h3 class="section-title" style="font-size:15px;margin-bottom:10px;">⏳ 即将需要清洗</h3>
+        <div class="stack-sm" id="washSoonList"></div>
+      </div>
+    </div>
+
+    <div id="calTabAnalytics" class="hidden stack-md">
+      <div class="kpi-grid" id="analyticsKpis"></div>
+      <div class="analytics-grid">
+        <div class="card stack-sm">
+          <div style="font-weight:800;font-size:14.5px;">🎨 衣柜色彩分布（点击色块去衣柜筛选）</div>
+          <div class="color-dist-bar" id="colorDistBar"></div>
+          <div class="row-wrap" id="colorDistLegend"></div>
+        </div>
+        <div class="card stack-sm">
+          <div style="font-weight:800;font-size:14.5px;">📊 品类数量占比</div>
+          <div class="stack-sm" id="catDistBars"></div>
+        </div>
+        <div class="card stack-sm">
+          <div style="font-weight:800;font-size:14.5px;">🏆 最常穿 Top 5 & 单次成本 (CPW)</div>
+          <div class="stack-sm" id="topWornList"></div>
+        </div>
+        <div class="card stack-sm">
+          <div style="font-weight:800;font-size:14.5px;">💤 闲置吃灰预警（点按钮帮我搭！）</div>
+          <div class="stack-sm" id="idleItemsList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- Mobile Bottom Navigation -->
 <nav class="mobile-nav" aria-label="移动端导航">
   <button class="m-nav-btn active" data-view="recommend"><span class="ico">✨</span><span>穿搭</span></button>
+  <button class="m-nav-btn" data-view="builder"><span class="ico">🎨</span><span>拼搭</span></button>
   <button class="m-nav-btn" data-view="wardrobe"><span class="ico">👗</span><span>衣柜</span></button>
+  <button class="m-nav-btn" data-view="calendar"><span class="ico">📅</span><span>日历</span></button>
   <button class="m-nav-btn" data-view="upload"><span class="ico">📸</span><span>入库</span></button>
-  <button class="m-nav-btn" data-view="profile"><span class="ico">🍬</span><span>风格</span></button>
 </nav>
+
+<!-- Calendar Day Modal -->
+<div class="modal-backdrop" id="dayModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 class="modal-title" id="dayModalTitle">📅 日期穿搭</h3>
+      <button class="close-btn" onclick="closeModal('dayModal')">✕</button>
+    </div>
+    <div id="dayModalContent" class="stack-md"></div>
+  </div>
+</div>
 
 <!-- ==================== MODALS ==================== -->
 
@@ -2897,6 +3363,8 @@ const state = {
   wardrobe: [],
   profile: defaultProfile(),
   savedOutfits: [],
+  schedule: {}, // 'YYYY-MM-DD' -> { name, itemIds, status:'planned'|'worn', rating, note, temp }
+  skipDirty: true,
   weather: defaultWeather(),
   scenarioText: '今天圣诞节，我要去户外约会，气温 12 度，晚上可能更冷。',
   scenario: null,
@@ -2905,8 +3373,11 @@ const state = {
   shuffleSeed: 0,
   apiConfig: { type: 'local', endpoint: '', model: '', key: '' },
   wardrobeCat: '全部',
+  wardrobeColor: '全部',
+  wardrobeWash: '全部',
   uploadDraft: {
-    frontPhoto: null, backPhoto: null, frontMeta: null, backMeta: null,
+    frontPhoto: null, backPhoto: null, frontOrig: null, backOrig: null,
+    frontMeta: null, backMeta: null,
     name: '', subType: '', category: '上装',
     colorName: '米白', colorHex: '#F6F0E6',
     pattern: '纯色', material: '棉质', thickness: '薄款',
@@ -2914,6 +3385,16 @@ const state = {
     seasons: ['夏季'], styles: ['休闲'], isFavorite: false,
     confuseHint: null
   },
+  cutoutSide: 'front',
+  builder: {
+    mode: 'sep', // 'sep' | 'dress'
+    slots: { outer: null, top: null, dress: null, bottom: null, shoe: null, bag: null, acc: null },
+    locked: {} // slotKey -> boolean
+  },
+  calTab: 'schedule', // 'schedule' | 'wash' | 'analytics'
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth(),
+  selectedForecastIdx: 0,
   batchQueue: [],
   batchSelectedIds: new Set(),
   editingItemId: null,
@@ -2925,6 +3406,58 @@ const state = {
   flippedCards: new Set(),
   outfitViewMode: {} // outfitId -> 'collage' | 'list'
 };
+
+function defaultMaxWearFor(cat) {
+  if (cat === '上装') return 2;
+  if (cat === '连衣裙') return 3;
+  if (cat === '下装') return 4;
+  if (cat === '围巾') return 6;
+  if (cat === '外套') return 8;
+  if (cat === '帽子') return 12;
+  return 99;
+}
+
+function getWashStatus(it) {
+  const maxW = Number(it.maxWearsBeforeWash) || defaultMaxWearFor(it.category);
+  const w = Number(it.wearsSinceWash) || 0;
+  if (maxW >= 50) return 'clean';
+  if (w >= maxW) return 'dirty';
+  if (w >= Math.max(1, maxW - 1)) return 'soon';
+  return 'clean';
+}
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function migrateItem(it, idx = 0) {
+  const maxW = it.maxWearsBeforeWash ?? defaultMaxWearFor(it.category);
+  const priceMap = { '外套': 499, '连衣裙': 289, '下装': 219, '上装': 159, '鞋': 359, '包': 269, '围巾': 189, '帽子': 99, '首饰': 129 };
+  const brandSamples = ['UR', 'ZARA', '优衣库', 'COS', 'MO&Co.', 'MANGO', 'CHARLES & KEITH', 'Massimo Dutti'];
+  return {
+    ...it,
+    wearsSinceWash: typeof it.wearsSinceWash === 'number' ? it.wearsSinceWash : (it.id === 'd4' ? 2 : (it.id === 'd2' ? 1 : 0)),
+    maxWearsBeforeWash: maxW,
+    brand: it.brand ?? (it.isDemo ? brandSamples[idx % brandSamples.length] : ''),
+    size: it.size ?? (it.isDemo ? (it.category === '鞋' ? '37' : (['包', '帽子', '围巾', '首饰'].includes(it.category) ? '均码' : 'M')) : ''),
+    price: it.price ?? (it.isDemo ? (priceMap[it.category] || 199) + (idx % 3) * 60 : ''),
+    purchaseDate: it.purchaseDate ?? '',
+    washNote: it.washNote ?? (['羊毛', '羊绒', '呢料', '丝绸'].includes(it.material) ? '建议手洗/干洗' : (it.category === '鞋' || it.category === '包' ? '湿布擦拭' : '')),
+    lastWornDate: it.lastWornDate ?? (it.wearCount >= 5 ? todayStr() : '')
+  };
+}
+
+function makeDefaultSchedule() {
+  const d0 = new Date();
+  const yest = new Date(d0); yest.setDate(d0.getDate() - 1);
+  const tom = new Date(d0); tom.setDate(d0.getDate() + 1);
+  const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return {
+    [fmt(yest)]: { name: '通勤条纹叠穿套', itemIds: ['d4', 'd10', 'd14', 'd19', 'd21'], status: 'worn', rating: 5, note: '室内外切换很舒服，西装裤很显直！', temp: '11°C' },
+    [fmt(tom)]: { name: '周末圣诞约会草稿', itemIds: ['d3', 'd7', 'd13', 'd26', 'd21', 'd23', 'd22'], status: 'planned', rating: 0, note: '记得搭加厚打底袜', temp: '12°C' }
+  };
+}
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -3037,9 +3570,140 @@ async function persistAll() {
     StoreDB.set('wardrobe', state.wardrobe),
     StoreDB.set('profile', state.profile),
     StoreDB.set('savedOutfits', state.savedOutfits),
+    StoreDB.set('schedule', state.schedule),
+    StoreDB.set('skipDirty', state.skipDirty),
     StoreDB.set('weather', state.weather),
     StoreDB.set('apiConfig', state.apiConfig)
   ]);
+}
+
+/* =========================================================
+   5B. CLIENT-SIDE SMART BACKGROUND REMOVAL (CUTOUT ENGINE)
+========================================================= */
+function smartRemoveBackground(dataUrl, sensitivity = 36) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 560;
+      const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * ratio));
+      const h = Math.max(1, Math.round(img.height * ratio));
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      let imgData;
+      try { imgData = ctx.getImageData(0, 0, w, h); } catch { resolve(dataUrl); return; }
+      const d = imgData.data;
+
+      // Sample border pixels to find dominant background color clusters
+      const samples = [];
+      const step = Math.max(1, Math.floor(Math.min(w, h) / 28));
+      for (let x = 0; x < w; x += step) {
+        samples.push([x, 0], [x, h - 1]);
+      }
+      for (let y = 0; y < h; y += step) {
+        samples.push([0, y], [w - 1, y]);
+      }
+      const bgColors = [];
+      for (const [sx, sy] of samples) {
+        const idx = (sy * w + sx) * 4;
+        bgColors.push([d[idx], d[idx + 1], d[idx + 2]]);
+      }
+
+      const thr = sensitivity * 1.45;
+      const colorDist = (r, g, b, r2, g2, b2) => Math.sqrt(
+        (r - r2) * (r - r2) * 0.95 +
+        (g - g2) * (g - g2) * 1.15 +
+        (b - b2) * (b - b2) * 0.9
+      );
+      const isBgColor = (r, g, b, br, bg, bb) => {
+        if (colorDist(r, g, b, br, bg, bb) <= thr) return true;
+        // Also compare with any frequent border tone for gentle lighting gradients
+        for (let k = 0; k < bgColors.length; k += Math.max(1, Math.floor(bgColors.length / 8))) {
+          const c = bgColors[k];
+          if (colorDist(r, g, b, c[0], c[1], c[2]) <= thr * 0.85) return true;
+        }
+        return false;
+      };
+
+      const visited = new Uint8Array(w * h);
+      const mask = new Uint8Array(w * h); // 1 = background
+      const qx = new Int32Array(w * h);
+      const qy = new Int32Array(w * h);
+      let head = 0, tail = 0;
+
+      const push = (x, y) => {
+        const p = y * w + x;
+        if (visited[p]) return;
+        visited[p] = 1;
+        qx[tail] = x; qy[tail] = y; tail++;
+      };
+      for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+      for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+
+      const dx = [1, -1, 0, 0], dy = [0, 0, 1, -1];
+      while (head < tail) {
+        const x = qx[head], y = qy[head]; head++;
+        const p = y * w + x;
+        const idx = p * 4;
+        const r = d[idx], g = d[idx + 1], b = d[idx + 2];
+        mask[p] = 1;
+        for (let dir = 0; dir < 4; dir++) {
+          const nx = x + dx[dir], ny = y + dy[dir];
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          const np = ny * w + nx;
+          if (visited[np]) continue;
+          const nidx = np * 4;
+          if (isBgColor(d[nidx], d[nidx + 1], d[nidx + 2], r, g, b)) {
+            visited[np] = 1;
+            qx[tail] = nx; qy[tail] = ny; tail++;
+          }
+        }
+      }
+
+      // Apply alpha with 1px soft feather along foreground border + compute bounding box crop
+      let minX = w, minY = h, maxX = 0, maxY = 0, fgCount = 0;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const p = y * w + x;
+          const idx = p * 4;
+          if (mask[p] === 1) {
+            d[idx + 3] = 0;
+          } else {
+            fgCount++;
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+            let bgNeighbors = 0;
+            if (x > 0 && mask[p - 1]) bgNeighbors++;
+            if (x < w - 1 && mask[p + 1]) bgNeighbors++;
+            if (y > 0 && mask[p - w]) bgNeighbors++;
+            if (y < h - 1 && mask[p + w]) bgNeighbors++;
+            if (bgNeighbors >= 2) d[idx + 3] = 135;
+          }
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+
+      // Trim empty transparent margins gracefully if foreground is valid (>4% of image)
+      if (fgCount > w * h * 0.04 && maxX > minX + 10 && maxY > minY + 10) {
+        const pad = 12;
+        const cx = Math.max(0, minX - pad), cy = Math.max(0, minY - pad);
+        const cw = Math.min(w - cx, maxX - minX + pad * 2);
+        const ch = Math.min(h - cy, maxY - minY + pad * 2);
+        const out = document.createElement('canvas');
+        out.width = cw; out.height = ch;
+        out.getContext('2d').drawImage(canvas, cx, cy, cw, ch, 0, 0, cw, ch);
+        resolve(out.toDataURL('image/png'));
+      } else {
+        resolve(canvas.toDataURL('image/png'));
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
 }
 
 /* =========================================================
@@ -3395,7 +4059,31 @@ function makeHourlySeries(temp, min, max, rain) {
   });
 }
 
-function buildWeatherObj(city, temp, min, max, rain, wind, humidity, uv, desc, code, source, hourly) {
+function makeWeeklyForecast(baseTemp, baseMin, baseMax, baseRain, baseCode) {
+  const days = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const out = [];
+  for (let i = 0; i < 7; i++) {
+    const dt = new Date();
+    dt.setDate(dt.getDate() + i);
+    const wave = Math.round(Math.sin(i * 1.1) * 2.5);
+    const rain = Math.min(90, Math.max(5, Math.round(baseRain + (i === 2 || i === 5 ? 18 : -5))));
+    const code = rain >= 45 ? 61 : (i % 3 === 1 ? 0 : (baseCode ?? 2));
+    const info = wmoToInfo(code);
+    out.push({
+      date: `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`,
+      label: i === 0 ? '今天' : (i === 1 ? '明天' : days[dt.getDay()]),
+      min: baseMin + wave,
+      max: baseMax + wave,
+      rain,
+      code,
+      emoji: info.emoji,
+      desc: info.desc
+    });
+  }
+  return out;
+}
+
+function buildWeatherObj(city, temp, min, max, rain, wind, humidity, uv, desc, code, source, hourly, daily7) {
   const t = Math.round(temp);
   const mn = Math.round(min);
   const mx = Math.round(max);
@@ -3406,7 +4094,8 @@ function buildWeatherObj(city, temp, min, max, rain, wind, humidity, uv, desc, c
     rain: Math.round(rain), wind: Math.round(wind), humidity: Math.round(humidity),
     uv: Math.round(uv), desc, code, source,
     emoji: wmoToInfo(code).emoji,
-    hourly: hourly || makeHourlySeries(t, mn, mx, rain)
+    hourly: hourly || makeHourlySeries(t, mn, mx, rain),
+    daily7: daily7 || makeWeeklyForecast(t, mn, mx, rain, code)
   };
 }
 
@@ -3414,8 +4103,8 @@ async function fetchLiveWeatherByCoords(lat, lon, cityLabel) {
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
     `&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m` +
     `&hourly=temperature_2m,precipitation_probability,uv_index` +
-    `&daily=temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max` +
-    `&timezone=auto&forecast_days=1`;
+    `&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max` +
+    `&timezone=auto&forecast_days=7`;
   const res = await fetch(url);
   if (!res.ok) throw new Error('Weather API failed');
   const data = await res.json();
@@ -3439,6 +4128,20 @@ async function fetchLiveWeatherByCoords(lat, lon, cityLabel) {
       rain: Math.round(hRain[idx] ?? 0)
     });
   }
+  const days = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const daily7 = (d.time || []).slice(0, 7).map((ds, i) => {
+    const dt = new Date(ds + 'T00:00:00');
+    const c = d.weather_code?.[i] ?? 2;
+    const inf = wmoToInfo(c);
+    return {
+      date: ds,
+      label: i === 0 ? '今天' : (i === 1 ? '明天' : days[dt.getDay()]),
+      min: Math.round(d.temperature_2m_min?.[i] ?? 8),
+      max: Math.round(d.temperature_2m_max?.[i] ?? 15),
+      rain: Math.round(d.precipitation_probability_max?.[i] ?? 10),
+      code: c, emoji: inf.emoji, desc: inf.desc
+    };
+  });
   const uvNow = Math.max(hUV[startIdx] || 0, Math.round((d.uv_index_max?.[0] ?? 3) * 0.8));
   const rainProb = Math.max(hRain[startIdx] || 0, d.precipitation_probability_max?.[0] ?? (cur.precipitation > 0 ? 70 : 10));
   return buildWeatherObj(
@@ -3452,8 +4155,9 @@ async function fetchLiveWeatherByCoords(lat, lon, cityLabel) {
     uvNow,
     info.desc,
     cur.weather_code ?? 2,
-    'Open-Meteo 实时',
-    hourly.length ? hourly : null
+    'Open-Meteo 7天实时',
+    hourly.length ? hourly : null,
+    daily7.length ? daily7 : null
   );
 }
 
@@ -4066,13 +4770,16 @@ function generateOutfits() {
   const ctx = getEffectiveWeatherContext(scenario);
   const profile = state.profile;
 
-  // Hard filter excluded / avoided items
+  // Hard filter excluded / avoided items (+ optional wash filter!)
   const excludedReasons = new Set();
+  let dirtySkipped = 0;
   const available = state.wardrobe.filter(it => {
     const hit = itemMatchesAvoidRule(it, profile);
     if (hit) { excludedReasons.add(hit); return false; }
+    if (state.skipDirty && getWashStatus(it) === 'dirty') { dirtySkipped++; return false; }
     return true;
   });
+  state.lastDirtySkipped = dirtySkipped;
 
   const byCat = (cat) => available
     .filter(i => i.category === cat)
@@ -4449,6 +5156,7 @@ function renderProfileStrip() {
       <span class="pill pill-taro">📏 ${p.height}cm · ${p.shape} · ${p.build}</span>
       ${(p.likedStyles || []).length ? `<span class="pill pill-pink">💗 偏好：${p.likedStyles.slice(0, 3).join(' / ')}</span>` : ''}
       ${avoids.length ? `<span class="pill pill-peach">🚫 已避雷：${avoids.join('、')}${excludedCount ? `（已过滤 ${excludedCount} 件）` : ''}</span>` : ''}
+      ${state.skipDirty && state.lastDirtySkipped > 0 ? `<span class="pill pill-lemon">🫧 已跳过待洗 ${state.lastDirtySkipped} 件</span>` : ''}
     </div>
     <button class="btn btn-outline btn-xs" onclick="switchView('profile')">编辑偏好 ›</button>
   `;
@@ -4479,7 +5187,7 @@ function renderOutfits() {
           return `<div class="flatlay-item ${isHero ? 'hero-piece' : ''}" data-oidx="${idx}" data-item-id="${it.id}" title="点击替换此单品">
             <span class="flatlay-layer-badge">${getLayerTag(it)}</span>
             <span class="flatlay-swap-hint">换一件</span>
-            <div class="flatlay-art">${renderItemMedia(it, false)}</div>
+            <div class="flatlay-art ${it.isCutout ? 'checker-bg' : ''}">${renderItemMedia(it, false)}</div>
             <div style="min-width:0;">
               <div class="flatlay-name">${escHtml(it.name)}</div>
               <div class="flatlay-meta">${escHtml(it.colorName)} · ${escHtml(it.material)} · ${escHtml(it.thickness)}</div>
@@ -4515,8 +5223,10 @@ function renderOutfits() {
         </div>
         <div class="outfit-actions">
           <button class="btn ${isSaved ? 'btn-mint' : 'btn-outline'} btn-xs" data-action="save" data-oidx="${idx}">${isSaved ? '💖 已收藏' : '♡ 收藏'}</button>
+          <button class="btn btn-outline btn-xs" data-action="tobuilder" data-oidx="${idx}">🎨 去拼搭</button>
+          <button class="btn btn-outline btn-xs" data-action="schedule" data-oidx="${idx}">📅 排入日历</button>
           <button class="btn btn-soft btn-xs" data-action="wear" data-oidx="${idx}">👗 穿这套</button>
-          <button class="btn btn-outline btn-xs" data-action="poster" data-oidx="${idx}">🖼 导出海报</button>
+          <button class="btn btn-outline btn-xs" data-action="poster" data-oidx="${idx}">🖼 海报</button>
         </div>
       </div>
 
@@ -4608,6 +5318,8 @@ function renderOutfits() {
       if (act === 'save') await toggleSaveOutfit(idx);
       else if (act === 'wear') await markWearOutfit(idx);
       else if (act === 'poster') await exportOutfitPoster(idx);
+      else if (act === 'tobuilder') sendOutfitToBuilder(state.outfits[idx]);
+      else if (act === 'schedule') openQuickScheduleModal(state.outfits[idx]);
       else if (act === 'like') await learnFromLike(idx);
       else if (act === 'dislike') openFeedbackModal(idx);
     };
@@ -4678,16 +5390,38 @@ async function toggleSaveOutfit(idx) {
   renderSavedOutfits();
 }
 
+async function recordItemsWorn(items, name, dateKey = todayStr(), note = '', rating = 0) {
+  const dirtyAlerts = [];
+  items.forEach(it => {
+    const real = state.wardrobe.find(w => w.id === it.id);
+    if (!real) return;
+    real.wearCount = (real.wearCount || 0) + 1;
+    real.wearsSinceWash = (real.wearsSinceWash || 0) + 1;
+    real.lastWornDate = dateKey;
+    if (getWashStatus(real) === 'dirty') dirtyAlerts.push(real.name);
+  });
+  state.schedule[dateKey] = {
+    name: name || '今日穿搭',
+    itemIds: items.map(i => i.id),
+    status: 'worn',
+    rating: rating || state.schedule[dateKey]?.rating || 0,
+    note: note || state.schedule[dateKey]?.note || '',
+    temp: `${state.weather.temp}°C`
+  };
+  await persistAll();
+  renderWashBadge();
+  renderWardrobe();
+  if (dirtyAlerts.length) {
+    showToast(`已记录穿着！提醒：${dirtyAlerts.slice(0, 2).join('、')} 已达清洗周期 🧺`, 'pink');
+  } else {
+    showToast(`已记录「${name}」到 ${dateKey} 日历 ✅`, 'mint');
+  }
+}
+
 async function markWearOutfit(idx) {
   const o = state.outfits[idx];
   if (!o) return;
-  o.items.forEach(it => {
-    const real = state.wardrobe.find(w => w.id === it.id);
-    if (real) real.wearCount = (real.wearCount || 0) + 1;
-  });
-  await persistAll();
-  renderWardrobe();
-  showToast('已记录今日穿着，常穿次数 +1 👗', 'mint');
+  await recordItemsWorn(o.items, o.name, todayStr());
 }
 
 async function learnFromLike(idx) {
@@ -4799,22 +5533,42 @@ function renderWardrobe() {
   });
 
   const realPhotoCount = state.wardrobe.filter(i => i.frontPhoto).length;
-  const layerableCount = state.wardrobe.filter(i => (i.attributes || []).includes('可叠穿')).length;
+  const dirtyCount = state.wardrobe.filter(i => getWashStatus(i) === 'dirty').length;
   $('#wardrobeStats').innerHTML = `
     <span class="pill pill-pink">共 ${state.wardrobe.length} 件</span>
     <span class="pill pill-mint">实拍 ${realPhotoCount} 件</span>
-    <span class="pill pill-taro">可叠穿 ${layerableCount} 件</span>
+    ${dirtyCount ? `<span class="pill pill-lemon">🧺 待洗 ${dirtyCount} 件</span>` : `<span class="pill pill-taro">全部干净</span>`}
   `;
+
+  // Color filter swatches (show only colors present in closet)
+  const colorCounts = new Map();
+  state.wardrobe.forEach(it => {
+    if (!it.colorName) return;
+    colorCounts.set(it.colorName, (colorCounts.get(it.colorName) || 0) + 1);
+  });
+  const colBar = $('#wardrobeColorFilter');
+  colBar.innerHTML = `<button class="chip-select ${state.wardrobeColor === '全部' ? 'selected' : ''}" style="padding:3px 9px;font-size:11px;" data-wcol="全部">全部颜色</button>` +
+    Array.from(colorCounts.entries()).sort((a, b) => b[1] - a[1]).map(([cname, cnt]) => {
+      const hex = getColorObjByName(cname).hex;
+      return `<button class="swatch-btn ${state.wardrobeColor === cname ? 'selected' : ''}" style="padding:2px 8px 2px 4px;font-size:11px;" data-wcol="${cname}">
+        <span class="color-dot" style="background:${hex};width:11px;height:11px;"></span>${cname} ${cnt}
+      </button>`;
+    }).join('');
+  $$('[data-wcol]', colBar).forEach(b => b.onclick = () => { state.wardrobeColor = b.dataset.wcol; renderWardrobe(); });
 
   const q = ($('#wSearch').value || '').trim().toLowerCase();
   const sea = $('#wSeasonFilter').value;
+  const washF = $('#wWashFilter').value;
   const sort = $('#wSort').value;
 
   let list = state.wardrobe.filter(it => {
     if (state.wardrobeCat !== '全部' && it.category !== state.wardrobeCat) return false;
+    if (state.wardrobeColor !== '全部' && it.colorName !== state.wardrobeColor) return false;
+    if (washF === 'dirty' && getWashStatus(it) !== 'dirty') return false;
+    if (washF === 'clean' && getWashStatus(it) === 'dirty') return false;
     if (sea !== '全部' && !(it.seasons || []).includes(sea)) return false;
     if (q) {
-      const hay = `${it.name} ${it.category} ${it.subType} ${it.colorName} ${it.material} ${it.pattern} ${it.fit} ${(it.attributes || []).join(' ')} ${(it.styles || []).join(' ')} ${(it.seasons || []).join(' ')}`.toLowerCase();
+      const hay = `${it.name} ${it.brand || ''} ${it.category} ${it.subType} ${it.colorName} ${it.material} ${it.pattern} ${it.fit} ${(it.attributes || []).join(' ')} ${(it.styles || []).join(' ')} ${(it.seasons || []).join(' ')}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -4822,6 +5576,11 @@ function renderWardrobe() {
 
   if (sort === 'wear') list.sort((a, b) => (b.wearCount || 0) - (a.wearCount || 0));
   else if (sort === 'warmth') list.sort((a, b) => itemWarmth(b) - itemWarmth(a));
+  else if (sort === 'cpw') list.sort((a, b) => {
+    const ca = a.price ? Number(a.price) / Math.max(1, a.wearCount || 1) : 99999;
+    const cb = b.price ? Number(b.price) / Math.max(1, b.wearCount || 1) : 99999;
+    return ca - cb;
+  });
   else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
   const grid = $('#wardrobeGrid');
@@ -4836,12 +5595,19 @@ function renderWardrobe() {
   grid.innerHTML = list.map(it => {
     const isBack = state.flippedCards.has(it.id);
     const avoidHit = itemMatchesAvoidRule(it, state.profile);
+    const ws = getWashStatus(it);
+    const cpw = it.price && it.wearCount > 0 ? Math.round(Number(it.price) / it.wearCount) : null;
+    const rightBadge = avoidHit
+      ? `<span class="pill pill-peach" style="font-size:10px;padding:2px 6px;" title="命中避雷规则：${escHtml(avoidHit)}">已避雷</span>`
+      : (ws === 'dirty'
+        ? `<span class="wash-dot dirty">🧺 待洗</span>`
+        : (it.isFavorite ? `<span class="pill pill-lemon" style="font-size:10px;padding:2px 6px;">⭐ 常穿</span>` : ''));
     return `<div class="w-card" data-wid="${it.id}">
-      <div class="w-card-img">
+      <div class="w-card-img ${it.isCutout ? 'checker-bg' : ''}">
         ${renderItemMedia(it, isBack)}
         <div class="w-card-top-badges">
           <span class="pill pill-gray" style="font-size:10.5px;padding:2px 8px;background:rgba(255,255,255,0.92);">${CAT_EMOJI[it.category] || ''} ${it.category}</span>
-          ${avoidHit ? `<span class="pill pill-peach" style="font-size:10px;padding:2px 6px;" title="命中避雷规则：${escHtml(avoidHit)}">已避雷</span>` : (it.isFavorite ? `<span class="pill pill-lemon" style="font-size:10px;padding:2px 6px;">⭐ 常穿</span>` : '')}
+          ${rightBadge}
         </div>
         ${(it.backPhoto || !it.frontPhoto) ? `<button class="flip-btn" data-flip="${it.id}">${isBack ? '看正面' : '看背面'}</button>` : ''}
       </div>
@@ -4852,7 +5618,7 @@ function renderWardrobe() {
         </div>
         <div class="w-card-tags">${escHtml(formatStructuredTags(it))}</div>
         <div class="w-card-foot">
-          <span class="muted" style="font-size:11px;">穿 ${it.wearCount || 0} 次</span>
+          <span class="muted" style="font-size:10.5px;">${it.brand ? escHtml(it.brand) + ' · ' : ''}穿${it.wearCount || 0}次${cpw !== null ? ` · ¥${cpw}/次` : ''}</span>
           <span class="pill pill-pink" style="font-size:10px;padding:2px 7px;">${escHtml(it.thickness)}</span>
         </div>
       </div>
@@ -4881,15 +5647,15 @@ function openEditItemModal(id) {
   const c = $('#itemModalContent');
   c.innerHTML = `
     <div class="slot-pair" style="margin-bottom:12px;">
-      <div class="photo-slot has-photo" style="min-height:145px;">
-        <div style="width:100%;height:120px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#FAF3F7;">${renderItemMedia(it, false)}</div>
+      <div class="photo-slot has-photo ${it.isCutout ? 'checker-bg' : ''}" style="min-height:145px;">
+        <div style="width:100%;height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:#FAF3F7;padding:4px;">${renderItemMedia(it, false).replace('<svg ', '<svg style="max-width:100%;max-height:112px;width:auto;height:auto;" ')}</div>
         <div class="row" style="gap:4px;">
           <button class="btn btn-outline btn-xs" id="eFrontBtn">更换正面</button>
           <input type="file" id="eFrontInput" accept="image/*" class="hidden" />
         </div>
       </div>
       <div class="photo-slot ${it.backPhoto ? 'has-photo' : ''}" style="min-height:145px;">
-        <div style="width:100%;height:120px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#FAF3F7;">${it.backPhoto ? `<img src="${it.backPhoto}" class="slot-preview" style="height:120px;"/>` : renderGarmentSVG(it, true)}</div>
+        <div style="width:100%;height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:#FAF3F7;padding:4px;">${it.backPhoto ? `<img src="${it.backPhoto}" class="slot-preview" style="height:112px;object-fit:contain;"/>` : renderGarmentSVG(it, true).replace('<svg ', '<svg style="max-width:100%;max-height:112px;width:auto;height:auto;" ')}</div>
         <div class="row" style="gap:4px;">
           <button class="btn btn-outline btn-xs" id="eBackBtn">${it.backPhoto ? '更换背面' : '补充背面照'}</button>
           <input type="file" id="eBackInput" accept="image/*" class="hidden" />
@@ -4925,6 +5691,35 @@ function openEditItemModal(id) {
           <div class="chip-group" id="eStyChips">${STYLES.map(st => `<button type="button" class="chip-select ${(it.styles || []).includes(st) ? 'selected' : ''}" data-est="${st}">${st}</button>`).join('')}</div>
         </div>
       </div>
+      <div class="between mt-8" style="flex-wrap:wrap;gap:6px;background:#F9F5FF;border:1px solid #E5DBFF;border-radius:14px;padding:8px 10px;">
+        <span style="font-size:12px;font-weight:700;color:var(--taro-deep);">
+          洗护：距上次洗已穿 <strong>${it.wearsSinceWash || 0}</strong> / ${it.maxWearsBeforeWash || defaultMaxWearFor(it.category)} 次
+          <span class="wash-dot ${getWashStatus(it)}">${getWashStatus(it) === 'dirty' ? '待洗' : (getWashStatus(it) === 'soon' ? '将洗' : '干净')}</span>
+        </span>
+        <div class="row" style="gap:4px;">
+          <button type="button" class="btn btn-mint btn-xs" id="eMarkWashed">🫧 已洗净</button>
+          <button type="button" class="btn btn-taro btn-xs" id="ePairInBuilder">🔒 围绕它拼搭</button>
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div><label class="field-label" style="font-size:11px;">品牌</label><input id="eBrand" class="input" style="padding:7px 9px;font-size:12.5px;" value="${escHtml(it.brand || '')}"/></div>
+        <div><label class="field-label" style="font-size:11px;">尺码</label><input id="eSize" class="input" style="padding:7px 9px;font-size:12.5px;" value="${escHtml(it.size || '')}"/></div>
+        <div><label class="field-label" style="font-size:11px;">价格 (¥)</label><input id="ePrice" type="number" min="0" class="input" style="padding:7px 9px;font-size:12.5px;" value="${escHtml(it.price || '')}"/></div>
+        <div><label class="field-label" style="font-size:11px;">购买日期</label><input id="ePDate" type="date" class="input" style="padding:7px 9px;font-size:12px;" value="${escHtml(it.purchaseDate || '')}"/></div>
+        <div><label class="field-label" style="font-size:11px;">几次后清洗</label><input id="eMaxW" type="number" min="1" max="99" class="input" style="padding:7px 9px;font-size:12.5px;" value="${it.maxWearsBeforeWash || defaultMaxWearFor(it.category)}"/></div>
+        <div><label class="field-label" style="font-size:11px;">洗护备注</label><input id="eWashNote" class="input" style="padding:7px 9px;font-size:12.5px;" value="${escHtml(it.washNote || '')}"/></div>
+      </div>
+      ${(() => {
+        const pairings = [
+          ...state.savedOutfits.filter(s => (s.itemIds || []).includes(it.id)).map(s => ({ title: s.name, tag: '收藏' })),
+          ...Object.entries(state.schedule || {}).filter(([, v]) => (v.itemIds || []).includes(it.id)).map(([dk, v]) => ({ title: `${dk} · ${v.name}`, tag: v.status === 'worn' ? '已穿' : '排期' }))
+        ];
+        if (!pairings.length) return '';
+        return `<div class="card-soft" style="padding:8px 10px;">
+          <div style="font-size:11.5px;font-weight:800;margin-bottom:5px;">🔗 曾搭配过的方案（Pairings）</div>
+          <div class="row-wrap" style="gap:5px;">${pairings.slice(0, 6).map(p => `<span class="pill pill-pink" style="font-size:11px;">${p.tag} · ${escHtml(p.title)}</span>`).join('')}</div>
+        </div>`;
+      })()}
       <div class="between mt-8" style="flex-wrap:wrap;">
         <label class="chip-select ${it.isFavorite ? 'selected-mint' : ''}" id="eFavWrap">
           <input type="checkbox" id="eFav" class="hidden" ${it.isFavorite ? 'checked' : ''}/>
@@ -4937,6 +5732,19 @@ function openEditItemModal(id) {
       </div>
     </div>
   `;
+
+  $('#eMarkWashed', c).onclick = async () => {
+    it.wearsSinceWash = 0;
+    await persistAll();
+    openEditItemModal(id);
+    renderWardrobe();
+    renderWashBadge();
+    showToast(`「${it.name}」已标记洗净 🫧`, 'mint');
+  };
+  $('#ePairInBuilder', c).onclick = () => {
+    closeModal('itemModal');
+    lockItemInBuilder(it.id);
+  };
 
   $$('[data-ea]', c).forEach(b => b.onclick = () => b.classList.toggle('selected-taro'));
   $$('[data-es]', c).forEach(b => b.onclick = () => b.classList.toggle('selected-mint'));
@@ -4979,7 +5787,13 @@ function openEditItemModal(id) {
       attributes: $$('[data-ea].selected-taro', c).map(b => b.dataset.ea),
       seasons: $$('[data-es].selected-mint', c).map(b => b.dataset.es),
       styles: $$('[data-est].selected', c).map(b => b.dataset.est),
-      isFavorite: $('#eFav', c).checked
+      isFavorite: $('#eFav', c).checked,
+      brand: ($('#eBrand', c).value || '').trim(),
+      size: ($('#eSize', c).value || '').trim(),
+      price: $('#ePrice', c).value ? Number($('#ePrice', c).value) : '',
+      purchaseDate: $('#ePDate', c).value || '',
+      maxWearsBeforeWash: Math.max(1, Number($('#eMaxW', c).value) || defaultMaxWearFor($('#eCat', c).value)),
+      washNote: ($('#eWashNote', c).value || '').trim()
     });
     await persistAll();
     closeModal('itemModal');
@@ -5105,12 +5919,13 @@ function renderUploadForm() {
 
 function renderPhotoSlot(side, selector, label, dataUrl) {
   const el = $(selector);
+  const isCut = side === 'front' ? state.uploadDraft.frontIsCutout : state.uploadDraft.backIsCutout;
   if (dataUrl) {
     el.classList.add('has-photo');
     el.innerHTML = `
-      <img src="${dataUrl}" class="slot-preview" alt="${label}" />
+      <img src="${dataUrl}" class="slot-preview ${isCut ? 'checker-bg' : ''}" style="object-fit:${isCut ? 'contain' : 'cover'};" alt="${label}" />
       <div class="between" style="width:100%;">
-        <span class="pill pill-mint" style="font-size:10.5px;">${side === 'front' ? '正面' : '背面'}已就绪</span>
+        <span class="pill ${isCut ? 'pill-taro' : 'pill-mint'}" style="font-size:10.5px;">${side === 'front' ? '正面' : '背面'}${isCut ? '·已去背' : '已就绪'}</span>
         <div class="row" style="gap:4px;">
           <button type="button" class="btn btn-outline btn-xs" onclick="openCamera('${side}')">重拍</button>
           <button type="button" class="btn btn-danger btn-xs" onclick="clearSlot('${side}')">移除</button>
@@ -5126,11 +5941,18 @@ function renderPhotoSlot(side, selector, label, dataUrl) {
         <button type="button" class="btn btn-outline btn-xs" onclick="triggerFileInput('${side}')">🖼 相册</button>
       </div>`;
   }
+  const hasAny = !!(state.uploadDraft.frontPhoto || state.uploadDraft.backPhoto);
+  $('#cutoutPanel')?.classList.toggle('hidden', !hasAny);
 }
 
 window.clearSlot = (side) => {
-  if (side === 'front') { state.uploadDraft.frontPhoto = null; state.uploadDraft.frontMeta = null; }
-  else { state.uploadDraft.backPhoto = null; state.uploadDraft.backMeta = null; }
+  if (side === 'front') {
+    state.uploadDraft.frontPhoto = null; state.uploadDraft.frontOrig = null;
+    state.uploadDraft.frontMeta = null; state.uploadDraft.frontIsCutout = false;
+  } else {
+    state.uploadDraft.backPhoto = null; state.uploadDraft.backOrig = null;
+    state.uploadDraft.backMeta = null; state.uploadDraft.backIsCutout = false;
+  }
   renderUploadForm();
 };
 
@@ -5151,10 +5973,16 @@ async function handleSlotFile(side, file) {
     const meta = await compressImageFile(file);
     if (side === 'front') {
       state.uploadDraft.frontPhoto = meta.dataUrl;
+      state.uploadDraft.frontOrig = meta.dataUrl;
+      state.uploadDraft.frontIsCutout = false;
       state.uploadDraft.frontMeta = meta;
+      state.cutoutSide = 'front';
     } else {
       state.uploadDraft.backPhoto = meta.dataUrl;
+      state.uploadDraft.backOrig = meta.dataUrl;
+      state.uploadDraft.backIsCutout = false;
       state.uploadDraft.backMeta = meta;
+      state.cutoutSide = 'back';
     }
     renderUploadForm();
     await runAnalyzeDraft();
@@ -5186,7 +6014,9 @@ async function runAnalyzeDraft() {
 
 function resetUploadDraft() {
   state.uploadDraft = {
-    frontPhoto: null, backPhoto: null, frontMeta: null, backMeta: null,
+    frontPhoto: null, backPhoto: null, frontOrig: null, backOrig: null,
+    frontIsCutout: false, backIsCutout: false,
+    frontMeta: null, backMeta: null,
     name: '', subType: '', category: '上装',
     colorName: '米白', colorHex: '#F6F0E6',
     pattern: '纯色', material: '棉质', thickness: '薄款',
@@ -5194,6 +6024,7 @@ function resetUploadDraft() {
     seasons: ['夏季'], styles: ['休闲'], isFavorite: false,
     confuseHint: null
   };
+  ['#fBrand', '#fSize', '#fPrice', '#fPurchaseDate', '#fMaxWear', '#fWashNote'].forEach(sel => { if ($(sel)) $(sel).value = ''; });
   $('#analyzeStatusPill').textContent = '等待上传或直接填写';
   $('#analyzeStatusPill').className = 'pill pill-gray';
   renderUploadForm();
@@ -5220,7 +6051,16 @@ async function saveDraftToWardrobe() {
     isFavorite: $('#fIsFavorite').checked,
     frontPhoto: d.frontPhoto || null,
     backPhoto: d.backPhoto || null,
+    isCutout: !!(d.frontIsCutout || d.backIsCutout),
+    brand: ($('#fBrand')?.value || '').trim(),
+    size: ($('#fSize')?.value || '').trim(),
+    price: $('#fPrice')?.value ? Number($('#fPrice').value) : '',
+    purchaseDate: $('#fPurchaseDate')?.value || '',
+    maxWearsBeforeWash: Math.max(1, Number($('#fMaxWear')?.value) || defaultMaxWearFor(d.category)),
+    washNote: ($('#fWashNote')?.value || '').trim(),
+    wearsSinceWash: 0,
     wearCount: 0,
+    lastWornDate: '',
     createdAt: Date.now()
   };
   state.wardrobe.unshift(item);
@@ -5524,15 +6364,521 @@ function renderProfileForm() {
 }
 
 /* =========================================================
+   14B. V2.0: CLUELESS BUILDER, CALENDAR, WASH & ANALYTICS
+========================================================= */
+function getBuilderCandidates(slotKey) {
+  const catMap = {
+    outer: ['外套'],
+    top: ['上装'],
+    dress: ['连衣裙'],
+    bottom: ['下装'],
+    shoe: ['鞋'],
+    bag: ['包'],
+    acc: ['围巾', '帽子', '首饰']
+  };
+  const cats = catMap[slotKey] || [];
+  return state.wardrobe.filter(it => cats.includes(it.category) && !itemMatchesAvoidRule(it, state.profile));
+}
+
+function getBuilderActiveItems() {
+  const b = state.builder;
+  const keys = b.mode === 'dress'
+    ? ['outer', 'dress', 'shoe', 'bag', 'acc']
+    : ['outer', 'top', 'bottom', 'shoe', 'bag', 'acc'];
+  return keys.map(k => b.slots[k] ? state.wardrobe.find(w => w.id === b.slots[k]) : null).filter(Boolean);
+}
+
+function ensureBuilderPopulated() {
+  const b = state.builder;
+  ['outer', 'top', 'dress', 'bottom', 'shoe', 'bag', 'acc'].forEach(k => {
+    const cands = getBuilderCandidates(k);
+    if (!b.slots[k] || !cands.some(c => c.id === b.slots[k])) {
+      b.slots[k] = cands[0]?.id || null;
+    }
+  });
+}
+
+function builderStepSlot(slotKey, dir) {
+  const cands = getBuilderCandidates(slotKey);
+  if (!cands.length) return;
+  const curIdx = Math.max(0, cands.findIndex(c => c.id === state.builder.slots[slotKey]));
+  const next = (curIdx + dir + cands.length) % cands.length;
+  state.builder.slots[slotKey] = cands[next].id;
+  renderBuilder();
+}
+
+function builderRandomize() {
+  const b = state.builder;
+  const scenario = state.scenario || parseScenarioText(state.scenarioText);
+  const ctx = getEffectiveWeatherContext(scenario);
+  ['outer', 'top', 'dress', 'bottom', 'shoe', 'bag', 'acc'].forEach(k => {
+    if (b.locked[k]) return;
+    let cands = getBuilderCandidates(k);
+    if (state.skipDirty) {
+      const clean = cands.filter(c => getWashStatus(c) !== 'dirty');
+      if (clean.length) cands = clean;
+    }
+    if (!cands.length) { b.slots[k] = null; return; }
+    // Weighted pick toward weather-appropriate items
+    const scored = cands.map(item => ({ item, s: scoreSingleItem(item, ctx, scenario, state.profile) + Math.random() * 24 }))
+      .sort((a, b2) => b2.s - a.s);
+    const topPool = scored.slice(0, Math.min(3, scored.length));
+    b.slots[k] = topPool[Math.floor(Math.random() * topPool.length)].item.id;
+  });
+  renderBuilder();
+  showToast('已随机生成一组新拼搭 🎲', 'pink');
+}
+
+function sendOutfitToBuilder(outfit) {
+  if (!outfit) return;
+  const b = state.builder;
+  b.locked = {};
+  const hasDress = outfit.items.some(i => i.category === '连衣裙');
+  b.mode = hasDress ? 'dress' : 'sep';
+  b.slots = { outer: null, top: null, dress: null, bottom: null, shoe: null, bag: null, acc: null };
+  outfit.items.forEach(it => {
+    if (it.category === '外套') b.slots.outer = it.id;
+    else if (it.category === '上装') b.slots.top = it.id;
+    else if (it.category === '连衣裙') b.slots.dress = it.id;
+    else if (it.category === '下装') b.slots.bottom = it.id;
+    else if (it.category === '鞋') b.slots.shoe = it.id;
+    else if (it.category === '包') b.slots.bag = it.id;
+    else if (!b.slots.acc) b.slots.acc = it.id;
+  });
+  switchView('builder');
+  showToast('已载入搭配工坊，可自由左右切换单品 ✨', 'mint');
+}
+
+function lockItemInBuilder(itemId) {
+  const it = state.wardrobe.find(w => w.id === itemId);
+  if (!it) return;
+  ensureBuilderPopulated();
+  const b = state.builder;
+  if (it.category === '连衣裙') { b.mode = 'dress'; b.slots.dress = it.id; b.locked.dress = true; }
+  else if (it.category === '上装') { b.mode = 'sep'; b.slots.top = it.id; b.locked.top = true; }
+  else if (it.category === '下装') { b.mode = 'sep'; b.slots.bottom = it.id; b.locked.bottom = true; }
+  else if (it.category === '外套') { b.slots.outer = it.id; b.locked.outer = true; }
+  else if (it.category === '鞋') { b.slots.shoe = it.id; b.locked.shoe = true; }
+  else if (it.category === '包') { b.slots.bag = it.id; b.locked.bag = true; }
+  else { b.slots.acc = it.id; b.locked.acc = true; }
+  switchView('builder');
+  builderRandomize();
+  showToast(`已锁定「${it.name}」，其余单品已为你智能配齐 🔒`, 'taro');
+}
+
+function renderBuilder() {
+  ensureBuilderPopulated();
+  const b = state.builder;
+  $('#builderModeSep').classList.toggle('active', b.mode === 'sep');
+  $('#builderModeDress').classList.toggle('active', b.mode === 'dress');
+
+  const slotDefs = b.mode === 'dress'
+    ? [
+        { k: 'outer', label: '外套', emoji: '🧥', optional: true },
+        { k: 'dress', label: '连衣裙', emoji: '👗' },
+        { k: 'shoe', label: '鞋履', emoji: '👟' },
+        { k: 'bag', label: '包袋', emoji: '👜', optional: true },
+        { k: 'acc', label: '配饰', emoji: '🧣', optional: true }
+      ]
+    : [
+        { k: 'outer', label: '外套', emoji: '🧥', optional: true },
+        { k: 'top', label: '上装', emoji: '👚' },
+        { k: 'bottom', label: '下装', emoji: '👖' },
+        { k: 'shoe', label: '鞋履', emoji: '👟' },
+        { k: 'bag', label: '包袋', emoji: '👜', optional: true },
+        { k: 'acc', label: '配饰', emoji: '🧣', optional: true }
+      ];
+
+  const rack = $('#builderRack');
+  rack.innerHTML = slotDefs.map(sd => {
+    const cands = getBuilderCandidates(sd.k);
+    const cur = b.slots[sd.k] ? state.wardrobe.find(w => w.id === b.slots[sd.k]) : null;
+    const locked = !!b.locked[sd.k];
+    const ws = cur ? getWashStatus(cur) : 'clean';
+    return `<div class="rack-row ${locked ? 'locked' : ''} ${!cur ? 'empty-row' : ''}">
+      <div class="rack-label">
+        <span>${sd.emoji} ${sd.label}</span>
+        <small>${cands.length} 件可选</small>
+      </div>
+      <button class="rack-arrow" data-bstep="${sd.k}" data-bdir="-1" title="上一件">‹</button>
+      <div class="rack-stage">
+        <div class="rack-art ${cur?.isCutout ? 'checker-bg' : ''}">${cur ? renderItemMedia(cur, false) : '<span class="muted">不选</span>'}</div>
+        <div class="rack-info">
+          <div class="rack-name">${cur ? escHtml(cur.name) : '当前未选择此层'}</div>
+          <div class="rack-meta">${cur ? `${escHtml(cur.colorName)} · ${escHtml(cur.material)} · ${escHtml(cur.thickness)}${ws === 'dirty' ? ' · 🧺待洗' : ''}` : '点击箭头或清除重新添加'}</div>
+        </div>
+      </div>
+      <button class="rack-arrow" data-bstep="${sd.k}" data-bdir="1" title="下一件">›</button>
+      <div class="rack-tools">
+        <button class="lock-btn ${locked ? 'on' : ''}" data-block="${sd.k}">${locked ? '🔒 已锁' : '🔓 锁定'}</button>
+        ${sd.optional ? `<button class="lock-btn" data-bclear="${sd.k}">${cur ? '清空' : '添加'}</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  $$('[data-bstep]', rack).forEach(btn => btn.onclick = () => builderStepSlot(btn.dataset.bstep, Number(btn.dataset.bdir)));
+  $$('[data-block]', rack).forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.block;
+    b.locked[k] = !b.locked[k];
+    renderBuilder();
+  });
+  $$('[data-bclear]', rack).forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.bclear;
+    if (b.slots[k]) b.slots[k] = null;
+    else b.slots[k] = getBuilderCandidates(k)[0]?.id || null;
+    renderBuilder();
+  });
+
+  // Live preview & scoring
+  const activeItems = getBuilderActiveItems();
+  $('#builderPreviewGrid').innerHTML = activeItems.map(it =>
+    `<div class="builder-mini-card">
+      <div class="art ${it.isCutout ? 'checker-bg' : ''}">${renderItemMedia(it, false)}</div>
+      <span>${escHtml(it.name)}</span>
+    </div>`
+  ).join('') || '<div class="muted" style="grid-column:1/-1;text-align:center;padding:24px;">请在左侧选择单品</div>';
+
+  if (activeItems.length >= 2) {
+    const scenario = state.scenario || parseScenarioText(state.scenarioText);
+    const ctx = getEffectiveWeatherContext(scenario);
+    const meta = buildOutfitExplanation(activeItems, ctx, scenario, state.profile, b.mode === 'dress' ? '连衣裙自由搭' : '分层自由搭');
+    $('#builderScorePill').textContent = `契合 ${meta.fitScore}%`;
+    $('#builderMetrics').innerHTML = `
+      <span class="pill pill-sky">🌡️ ${meta.thermal.range[0]}°C ~ ${meta.thermal.range[1]}°C</span>
+      <span class="pill pill-peach">保暖 ${meta.thermal.level}/5</span>
+      <span class="pill pill-taro">${escHtml(meta.harmony.logicType)}</span>
+    `;
+    $('#builderHarmonyBox').innerHTML = `<div class="info-head">🎨 配色分析</div>${escHtml(meta.harmony.desc)}`;
+    $('#builderAdviceBox').innerHTML = `<div class="info-head">📏 身材 & 配饰评价</div>${meta.body.notes[0] ? escHtml(meta.body.notes[0]) + '<br>' : ''}${escHtml(meta.accessoriesTip)}`;
+    if (meta.warnings.length) {
+      $('#builderWarnBox').classList.remove('hidden');
+      $('#builderWarnBox').innerHTML = `<div class="info-head">⚠️ 提醒</div>${meta.warnings.map(w => `• ${escHtml(w)}`).join('<br>')}`;
+    } else {
+      $('#builderWarnBox').classList.add('hidden');
+    }
+  }
+}
+
+/* Calendar, 7-day Forecast, Wash Basket & Analytics */
+function renderWashBadge() {
+  const dirtyCount = state.wardrobe.filter(it => getWashStatus(it) === 'dirty').length;
+  const el = $('#washBadgeNum');
+  if (el) el.textContent = dirtyCount > 0 ? `(${dirtyCount})` : '';
+}
+
+function renderWeekForecast() {
+  const daily = state.weather.daily7 || makeWeeklyForecast(state.weather.temp, state.weather.min, state.weather.max, state.weather.rain, state.weather.code);
+  $('#weekForecastBar').innerHTML = daily.map((d, i) =>
+    `<div class="fc-day ${i === state.selectedForecastIdx ? 'active' : ''}" data-fcdate="${d.date}" data-fcidx="${i}">
+      <div class="dlabel">${d.label}</div>
+      <div class="dico">${d.emoji}</div>
+      <div class="dtemp">${d.min}°~${d.max}°</div>
+      <div class="drain">💧 ${d.rain}%</div>
+    </div>`
+  ).join('');
+  $$('.fc-day', $('#weekForecastBar')).forEach(el => {
+    el.onclick = () => {
+      state.selectedForecastIdx = Number(el.dataset.fcidx);
+      openDayModal(el.dataset.fcdate);
+    };
+  });
+}
+
+function renderCalendarGrid() {
+  const y = state.calYear, m = state.calMonth;
+  $('#calMonthTitle').textContent = `${y}年${m + 1}月`;
+  const first = new Date(y, m, 1);
+  const startOffset = first.getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const prevDays = new Date(y, m, 0).getDate();
+  const todayKey = todayStr();
+
+  const cells = [];
+  for (let i = startOffset - 1; i >= 0; i--) {
+    const dt = new Date(y, m - 1, prevDays - i);
+    cells.push({ dt, cur: false });
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    cells.push({ dt: new Date(y, m, d), cur: true });
+  }
+  while (cells.length % 7 !== 0) {
+    const dt = new Date(y, m + 1, cells.length - startOffset - daysInMonth + 1);
+    cells.push({ dt, cur: false });
+  }
+
+  $('#calGrid').innerHTML = cells.map(({ dt, cur }) => {
+    const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    const entry = state.schedule[key];
+    const isToday = key === todayKey;
+    const cls = ['cal-cell', cur ? '' : 'other-month', isToday ? 'today' : '', entry ? (entry.status === 'worn' ? 'worn' : 'planned') : ''].filter(Boolean).join(' ');
+    const items = entry ? (entry.itemIds || []).slice(0, 3).map(id => state.wardrobe.find(w => w.id === id)).filter(Boolean) : [];
+    return `<div class="${cls}" data-day="${key}">
+      <div class="cal-num">
+        <span>${dt.getDate()}</span>
+        ${entry ? `<span style="font-size:10px;">${entry.status === 'worn' ? '✓' : '○'}</span>` : ''}
+      </div>
+      ${items.length ? `<div class="cal-thumbs">${items.map(it => `<div class="cal-mini">${renderItemMedia(it, false)}</div>`).join('')}</div>` : ''}
+      ${entry ? `<div class="cal-tag">${escHtml(entry.name)}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  $$('.cal-cell', $('#calGrid')).forEach(el => {
+    el.onclick = () => openDayModal(el.dataset.day);
+  });
+}
+
+function openQuickScheduleModal(outfit) {
+  if (!outfit) return;
+  const key = todayStr();
+  $('#dayModalTitle').textContent = `📅 排入穿搭日历`;
+  const daily = state.weather.daily7 || [];
+  $('#dayModalContent').innerHTML = `
+    <div class="card-soft">
+      <strong>${escHtml(outfit.name)}</strong>
+      <div class="saved-thumbs mt-8">${outfit.items.map(it => `<div class="saved-mini">${renderItemMedia(it, false)}</div>`).join('')}</div>
+    </div>
+    <div>
+      <label class="field-label">选择日期</label>
+      <input type="date" id="qsDate" class="input" value="${key}"/>
+      <div class="row-wrap mt-8">${daily.slice(0, 5).map(d => `<button type="button" class="preset-chip" data-qsd="${d.date}">${d.label} ${d.emoji} ${d.min}~${d.max}°</button>`).join('')}</div>
+    </div>
+    <div class="between">
+      <button class="btn btn-mint btn-sm" id="qsWearNow">直接记为已穿</button>
+      <button class="btn btn-primary btn-sm" id="qsSavePlan">保存为排期计划</button>
+    </div>
+  `;
+  $$('[data-qsd]', $('#dayModalContent')).forEach(b => b.onclick = () => $('#qsDate').value = b.dataset.qsd);
+  $('#qsSavePlan').onclick = async () => {
+    const dk = $('#qsDate').value || key;
+    const fc = daily.find(x => x.date === dk);
+    state.schedule[dk] = {
+      name: outfit.name,
+      itemIds: outfit.items.map(i => i.id),
+      status: 'planned',
+      rating: 0, note: '',
+      temp: fc ? `${fc.min}~${fc.max}°C` : `${state.weather.temp}°C`
+    };
+    await persistAll();
+    closeModal('dayModal');
+    renderCalendarView();
+    showToast(`已排入 ${dk} 日历 📅`, 'mint');
+  };
+  $('#qsWearNow').onclick = async () => {
+    const dk = $('#qsDate').value || key;
+    await recordItemsWorn(outfit.items, outfit.name, dk);
+    closeModal('dayModal');
+    renderCalendarView();
+  };
+  openModal('dayModal');
+}
+
+function openDayModal(dateKey) {
+  const entry = state.schedule[dateKey];
+  const fc = (state.weather.daily7 || []).find(d => d.date === dateKey);
+  $('#dayModalTitle').textContent = `📅 ${dateKey}${fc ? ` · ${fc.emoji} ${fc.min}~${fc.max}°C 降雨${fc.rain}%` : ''}`;
+  const c = $('#dayModalContent');
+
+  if (entry) {
+    const items = (entry.itemIds || []).map(id => state.wardrobe.find(w => w.id === id)).filter(Boolean);
+    c.innerHTML = `
+      <div class="between">
+        <strong style="font-size:15px;">${escHtml(entry.name)}</strong>
+        <span class="pill ${entry.status === 'worn' ? 'pill-mint' : 'pill-taro'}">${entry.status === 'worn' ? '✓ 已穿着' : '○ 待穿排期'}</span>
+      </div>
+      <div class="saved-thumbs">${items.map(it => `<div class="saved-mini" style="width:58px;height:58px;" title="${escHtml(it.name)}">${renderItemMedia(it, false)}</div>`).join('')}</div>
+      <div>
+        <label class="field-label">当日穿搭满意度</label>
+        <div class="row" id="dayRatingRow">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="chip-select ${n <= (entry.rating || 0) ? 'selected' : ''}" data-dr="${n}">★ ${n}</button>`).join('')}</div>
+      </div>
+      <div>
+        <label class="field-label">OOTD 备注 / 体感笔记</label>
+        <textarea id="dayNote" class="textarea" style="min-height:64px;" placeholder="如：风大有点冷，下次换长款羽绒服...">${escHtml(entry.note || '')}</textarea>
+      </div>
+      <div class="between" style="flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-danger btn-xs" id="dayDeleteBtn">删除记录</button>
+        <div class="row">
+          ${entry.status !== 'worn' ? `<button class="btn btn-mint btn-sm" id="dayMarkWorn">✓ 标记为已穿</button>` : ''}
+          <button class="btn btn-primary btn-sm" id="daySaveNote">保存笔记</button>
+        </div>
+      </div>
+    `;
+    let curRating = entry.rating || 0;
+    $$('[data-dr]', c).forEach(btn => btn.onclick = () => {
+      curRating = Number(btn.dataset.dr);
+      $$('[data-dr]', c).forEach(x => x.classList.toggle('selected', Number(x.dataset.dr) <= curRating));
+    });
+    $('#daySaveNote', c).onclick = async () => {
+      entry.rating = curRating;
+      entry.note = $('#dayNote', c).value;
+      await persistAll();
+      closeModal('dayModal');
+      renderCalendarView();
+      showToast('已保存当日 OOTD 记录', 'mint');
+    };
+    const markBtn = $('#dayMarkWorn', c);
+    if (markBtn) markBtn.onclick = async () => {
+      await recordItemsWorn(items, entry.name, dateKey, $('#dayNote', c).value, curRating);
+      closeModal('dayModal');
+      renderCalendarView();
+    };
+    $('#dayDeleteBtn', c).onclick = async () => {
+      delete state.schedule[dateKey];
+      await persistAll();
+      closeModal('dayModal');
+      renderCalendarView();
+      showToast('已移除当日排期');
+    };
+  } else {
+    const picks = [
+      ...state.outfits.map(o => ({ name: o.name, itemIds: o.items.map(i => i.id), tag: '当前推荐' })),
+      ...state.savedOutfits.map(s => ({ name: s.name, itemIds: s.itemIds, tag: '收藏' }))
+    ];
+    c.innerHTML = `
+      <div class="muted">这天还没有安排穿搭，从推荐或收藏里一键排入，或去拼搭工坊现搭一套：</div>
+      <div class="stack-sm">
+        ${picks.slice(0, 6).map((p, idx) => `<div class="between" style="background:#FFF8FB;border:1px solid var(--border);border-radius:14px;padding:8px 10px;">
+          <div>
+            <div style="font-size:13px;font-weight:800;">${escHtml(p.name)}</div>
+            <span class="pill pill-gray" style="font-size:10px;padding:1px 6px;">${p.tag}</span>
+          </div>
+          <button class="btn btn-primary btn-xs" data-pick-plan="${idx}">排入这天</button>
+        </div>`).join('')}
+      </div>
+      <button class="btn btn-taro btn-sm" onclick="closeModal('dayModal');switchView('builder')">🎨 去拼搭工坊现搭一套</button>
+    `;
+    $$('[data-pick-plan]', c).forEach(btn => btn.onclick = async () => {
+      const p = picks[Number(btn.dataset.pickPlan)];
+      state.schedule[dateKey] = { name: p.name, itemIds: p.itemIds, status: 'planned', rating: 0, note: '', temp: fc ? `${fc.min}~${fc.max}°C` : `${state.weather.temp}°C` };
+      await persistAll();
+      closeModal('dayModal');
+      renderCalendarView();
+      showToast(`已排入 ${dateKey} 📅`, 'mint');
+    });
+  }
+  openModal('dayModal');
+}
+
+function renderWashBasket() {
+  renderWashBadge();
+  const dirty = state.wardrobe.filter(it => getWashStatus(it) === 'dirty');
+  const soon = state.wardrobe.filter(it => getWashStatus(it) === 'soon');
+
+  const rowHtml = (it, isDirty) => `<div class="wash-card ${isDirty ? '' : 'clean'}">
+    <div class="layer-thumb">${renderItemMedia(it, false)}</div>
+    <div class="layer-info">
+      <div class="layer-title">${escHtml(it.name)} <span class="wash-dot ${isDirty ? 'dirty' : 'soon'}">${isDirty ? '待清洗' : '将洗'}</span></div>
+      <div class="layer-tags">距上次洗已穿 ${it.wearsSinceWash || 0} / ${it.maxWearsBeforeWash || defaultMaxWearFor(it.category)} 次${it.washNote ? ' · ' + escHtml(it.washNote) : ''}</div>
+    </div>
+    <button class="btn btn-mint btn-xs" data-wash-one="${it.id}">🫧 已洗净</button>
+  </div>`;
+
+  $('#washDirtyList').innerHTML = dirty.length
+    ? dirty.map(it => rowHtml(it, true)).join('')
+    : `<div class="muted">🎉 太棒啦，洗护篮空空的，所有衣服都干净可穿！</div>`;
+  $('#washSoonList').innerHTML = soon.length
+    ? soon.map(it => rowHtml(it, false)).join('')
+    : `<div class="muted">暂无即将需要清洗的衣物</div>`;
+
+  $$('[data-wash-one]').forEach(btn => btn.onclick = async () => {
+    const it = state.wardrobe.find(w => w.id === btn.dataset.washOne);
+    if (it) it.wearsSinceWash = 0;
+    await persistAll();
+    renderWashBasket();
+    renderWardrobe();
+    generateOutfits();
+    showToast(`「${it?.name || ''}」已洗净归柜 🫧`, 'mint');
+  });
+}
+
+function renderAnalytics() {
+  const w = state.wardrobe;
+  const dirty = w.filter(i => getWashStatus(i) === 'dirty').length;
+  const totalVal = w.reduce((s, i) => s + (Number(i.price) || 0), 0);
+  const totalWears = w.reduce((s, i) => s + (Number(i.wearCount) || 0), 0);
+  const avgCpw = totalWears > 0 ? Math.round(totalVal / totalWears) : 0;
+  const idle = w.filter(i => (i.wearCount || 0) <= 2 && !itemMatchesAvoidRule(i, state.profile));
+
+  $('#analyticsKpis').innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">衣柜总件数</div><div class="kpi-val">${w.length}</div><div class="kpi-sub">干净 ${w.length - dirty} / 待洗 ${dirty}</div></div>
+    <div class="kpi-card"><div class="kpi-label">累计总穿着</div><div class="kpi-val">${totalWears}</div><div class="kpi-sub">已记录日历 ${Object.keys(state.schedule).length} 天</div></div>
+    <div class="kpi-card"><div class="kpi-label">衣柜估算价值</div><div class="kpi-val">¥${totalVal}</div><div class="kpi-sub">平均单次成本 ¥${avgCpw}/次</div></div>
+    <div class="kpi-card"><div class="kpi-label">闲置低穿预警</div><div class="kpi-val" style="color:var(--pink-deep);">${idle.length}</div><div class="kpi-sub">穿着 ≤ 2 次的单品</div></div>
+  `;
+
+  // Color distribution
+  const cmap = new Map();
+  w.forEach(i => cmap.set(i.colorName || '其他', (cmap.get(i.colorName || '其他') || 0) + 1));
+  const cArr = Array.from(cmap.entries()).sort((a, b) => b[1] - a[1]);
+  $('#colorDistBar').innerHTML = cArr.map(([name, cnt]) => {
+    const pct = (cnt / Math.max(1, w.length)) * 100;
+    const hex = getColorObjByName(name).hex;
+    return `<div class="color-dist-seg" style="width:${pct}%;background:${hex};" title="${name}: ${cnt}件" data-acol="${name}"></div>`;
+  }).join('');
+  $('#colorDistLegend').innerHTML = cArr.slice(0, 8).map(([name, cnt]) =>
+    `<button class="swatch-btn" style="padding:2px 8px 2px 4px;font-size:11px;" data-acol="${name}">
+      <span class="color-dot" style="background:${getColorObjByName(name).hex};width:11px;height:11px;"></span>${name} ${cnt}
+    </button>`
+  ).join('');
+  $$('[data-acol]').forEach(el => el.onclick = () => {
+    state.wardrobeColor = el.dataset.acol;
+    switchView('wardrobe');
+  });
+
+  // Category distribution
+  const maxC = Math.max(1, ...CATEGORIES.map(cat => w.filter(i => i.category === cat).length));
+  $('#catDistBars').innerHTML = CATEGORIES.map(cat => {
+    const cnt = w.filter(i => i.category === cat).length;
+    return `<div class="bar-row">
+      <span>${CAT_EMOJI[cat]} ${cat}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((cnt / maxC) * 100)}%"></div></div>
+      <span style="text-align:right;font-weight:700;">${cnt} 件</span>
+    </div>`;
+  }).join('');
+
+  // Top worn
+  const top = [...w].sort((a, b) => (b.wearCount || 0) - (a.wearCount || 0)).slice(0, 5);
+  $('#topWornList').innerHTML = top.map(it => {
+    const cpw = it.price && it.wearCount > 0 ? `¥${Math.round(Number(it.price) / it.wearCount)}/次` : '未填价';
+    return `<div class="between" style="background:#FFF8FB;border:1px solid var(--border);border-radius:12px;padding:6px 10px;">
+      <div class="row"><div class="saved-mini" style="width:34px;height:34px;">${renderItemMedia(it, false)}</div><span style="font-size:12.5px;font-weight:800;">${escHtml(it.name)}</span></div>
+      <span class="pill pill-mint" style="font-size:11px;">${it.wearCount || 0}次 · ${cpw}</span>
+    </div>`;
+  }).join('');
+
+  // Idle items
+  $('#idleItemsList').innerHTML = idle.slice(0, 5).map(it =>
+    `<div class="between" style="background:#FFF8FB;border:1px solid var(--border);border-radius:12px;padding:6px 10px;">
+      <div class="row"><div class="saved-mini" style="width:34px;height:34px;">${renderItemMedia(it, false)}</div><div><div style="font-size:12.5px;font-weight:800;">${escHtml(it.name)}</div><div class="muted" style="font-size:10.5px;">仅穿 ${it.wearCount || 0} 次</div></div></div>
+      <button class="btn btn-taro btn-xs" data-wake="${it.id}">🔒 帮我搭</button>
+    </div>`
+  ).join('') || '<div class="muted">每件衣服都得到了好好宠爱 🎉</div>';
+  $$('[data-wake]').forEach(btn => btn.onclick = () => lockItemInBuilder(btn.dataset.wake));
+}
+
+function renderCalendarView() {
+  $$('[data-caltab]').forEach(b => b.classList.toggle('active', b.dataset.caltab === state.calTab));
+  $('#calTabSchedule').classList.toggle('hidden', state.calTab !== 'schedule');
+  $('#calTabWash').classList.toggle('hidden', state.calTab !== 'wash');
+  $('#calTabAnalytics').classList.toggle('hidden', state.calTab !== 'analytics');
+  renderWashBadge();
+  if (state.calTab === 'schedule') { renderWeekForecast(); renderCalendarGrid(); }
+  else if (state.calTab === 'wash') renderWashBasket();
+  else renderAnalytics();
+}
+
+/* =========================================================
    15. NAVIGATION, MODALS & INIT
 ========================================================= */
 window.switchView = (view) => {
   $$('.view-section').forEach(s => s.classList.toggle('active', s.id === 'view-' + view));
   $$('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   $$('.m-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  $('#btnOpenProfile')?.classList.toggle('active', view === 'profile');
   if (view === 'wardrobe') renderWardrobe();
   if (view === 'profile') renderProfileForm();
   if (view === 'upload') renderUploadForm();
+  if (view === 'builder') renderBuilder();
+  if (view === 'calendar') renderCalendarView();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
@@ -5540,10 +6886,105 @@ window.openModal = (id) => { $('#' + id)?.classList.add('open'); };
 window.closeModal = (id) => { $('#' + id)?.classList.remove('open'); };
 
 function bindEvents() {
-  // Nav tabs
-  $$('.nav-tab, .m-nav-btn').forEach(btn => {
+  // Nav tabs (+ header profile pill)
+  $$('.nav-tab, .m-nav-btn, #btnOpenProfile').forEach(btn => {
     btn.onclick = () => switchView(btn.dataset.view);
   });
+
+  // Skip dirty toggle on recommend page
+  $('#skipDirtyWrap')?.addEventListener('click', () => setTimeout(async () => {
+    state.skipDirty = $('#chkSkipDirty').checked;
+    $('#skipDirtyWrap').classList.toggle('selected-mint', state.skipDirty);
+    await persistAll();
+    generateOutfits();
+  }, 0));
+
+  // Cutout background removal controls
+  $('#cutViewSideFront').onclick = () => {
+    state.cutoutSide = 'front';
+    $('#cutViewSideFront').classList.add('active');
+    $('#cutViewSideBack').classList.remove('active');
+  };
+  $('#cutViewSideBack').onclick = () => {
+    state.cutoutSide = 'back';
+    $('#cutViewSideBack').classList.add('active');
+    $('#cutViewSideFront').classList.remove('active');
+  };
+  $('#cutSensitivity').oninput = () => { $('#cutSensVal').textContent = $('#cutSensitivity').value; };
+  $('#btnApplyCutout').onclick = async () => {
+    const side = state.cutoutSide;
+    const orig = side === 'front' ? state.uploadDraft.frontOrig : state.uploadDraft.backOrig;
+    if (!orig) { showToast(`请先上传${side === 'front' ? '正面' : '背面'}照片`); return; }
+    showToast('正在智能抠图去背景...', 'mint');
+    const sens = Number($('#cutSensitivity').value) || 36;
+    const cutUrl = await smartRemoveBackground(orig, sens);
+    if (side === 'front') { state.uploadDraft.frontPhoto = cutUrl; state.uploadDraft.frontIsCutout = true; }
+    else { state.uploadDraft.backPhoto = cutUrl; state.uploadDraft.backIsCutout = true; }
+    renderUploadForm();
+    showToast('去背完成！可拖动灵敏度微调后再点执行 ✨', 'mint');
+  };
+  $('#btnRestoreOrigPhoto').onclick = () => {
+    const side = state.cutoutSide;
+    if (side === 'front' && state.uploadDraft.frontOrig) {
+      state.uploadDraft.frontPhoto = state.uploadDraft.frontOrig; state.uploadDraft.frontIsCutout = false;
+    } else if (side === 'back' && state.uploadDraft.backOrig) {
+      state.uploadDraft.backPhoto = state.uploadDraft.backOrig; state.uploadDraft.backIsCutout = false;
+    }
+    renderUploadForm();
+    showToast('已恢复原图');
+  };
+
+  // Builder controls
+  $('#builderModeSep').onclick = () => { state.builder.mode = 'sep'; renderBuilder(); };
+  $('#builderModeDress').onclick = () => { state.builder.mode = 'dress'; renderBuilder(); };
+  $('#btnBuilderRandom').onclick = builderRandomize;
+  $('#btnBuilderUnlockAll').onclick = () => { state.builder.locked = {}; renderBuilder(); showToast('已解锁全部层'); };
+  $('#btnBuilderSave').onclick = async () => {
+    const items = getBuilderActiveItems();
+    if (items.length < 2) return;
+    const name = ($('#builderOutfitName').value || '我的自由拼搭套').trim();
+    const key = items.map(i => i.id).sort().join('|');
+    const meta = buildOutfitExplanation(items, getEffectiveWeatherContext(state.scenario || parseScenarioText(state.scenarioText)), state.scenario || parseScenarioText(state.scenarioText), state.profile, '自由拼搭');
+    state.savedOutfits.unshift({ id: uid('saved'), key, name, itemIds: items.map(i => i.id), tempRange: `${meta.thermal.range[0]}~${meta.thermal.range[1]}°C`, sceneText: '自由拼搭工坊', createdAt: new Date().toLocaleDateString('zh-CN') });
+    await persistAll();
+    renderSavedOutfits();
+    showToast(`已收藏「${name}」💖`, 'pink');
+  };
+  $('#btnBuilderSchedule').onclick = () => {
+    const items = getBuilderActiveItems();
+    if (items.length < 2) return;
+    const name = ($('#builderOutfitName').value || '我的自由拼搭套').trim();
+    openQuickScheduleModal({ name, items });
+  };
+  $('#btnBuilderWearToday').onclick = async () => {
+    const items = getBuilderActiveItems();
+    if (items.length < 2) return;
+    const name = ($('#builderOutfitName').value || '今日自由拼搭').trim();
+    await recordItemsWorn(items, name, todayStr());
+  };
+
+  // Calendar / Wash / Analytics tabs
+  $$('[data-caltab]').forEach(btn => btn.onclick = () => { state.calTab = btn.dataset.caltab; renderCalendarView(); });
+  $('#btnCalPrev').onclick = () => {
+    state.calMonth--; if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+    renderCalendarGrid();
+  };
+  $('#btnCalNext').onclick = () => {
+    state.calMonth++; if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+    renderCalendarGrid();
+  };
+  $('#btnCalToday').onclick = () => {
+    const now = new Date(); state.calYear = now.getFullYear(); state.calMonth = now.getMonth();
+    renderCalendarGrid();
+  };
+  $('#btnWashAll').onclick = async () => {
+    state.wardrobe.forEach(it => { it.wearsSinceWash = 0; });
+    await persistAll();
+    renderWashBasket();
+    renderWardrobe();
+    generateOutfits();
+    showToast('全部衣物已标记洗净归柜 🫧', 'mint');
+  };
 
   // Close modal on backdrop click
   $$('.modal-backdrop').forEach(bd => {
@@ -5595,6 +7036,7 @@ function bindEvents() {
   // Wardrobe filters
   $('#wSearch').oninput = renderWardrobe;
   $('#wSeasonFilter').onchange = renderWardrobe;
+  $('#wWashFilter').onchange = renderWardrobe;
   $('#wSort').onchange = renderWardrobe;
 
   // Upload mode toggle
@@ -5715,8 +7157,19 @@ function bindEvents() {
     const dataUrl = c.toDataURL('image/jpeg', 0.85);
     const meta = await compressImageFile(dataUrl);
     meta.filename = `camera_${state.cameraTarget}.jpg`;
-    if (state.cameraTarget === 'front') { state.uploadDraft.frontPhoto = meta.dataUrl; state.uploadDraft.frontMeta = meta; }
-    else { state.uploadDraft.backPhoto = meta.dataUrl; state.uploadDraft.backMeta = meta; }
+    if (state.cameraTarget === 'front') {
+      state.uploadDraft.frontPhoto = meta.dataUrl;
+      state.uploadDraft.frontOrig = meta.dataUrl;
+      state.uploadDraft.frontIsCutout = false;
+      state.uploadDraft.frontMeta = meta;
+      state.cutoutSide = 'front';
+    } else {
+      state.uploadDraft.backPhoto = meta.dataUrl;
+      state.uploadDraft.backOrig = meta.dataUrl;
+      state.uploadDraft.backIsCutout = false;
+      state.uploadDraft.backMeta = meta;
+      state.cutoutSide = 'back';
+    }
     closeCameraModal();
     renderUploadForm();
     await runAnalyzeDraft();
@@ -5789,11 +7242,12 @@ function bindEvents() {
   };
   $('#btnExportJson').onclick = () => {
     const payload = {
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       wardrobe: state.wardrobe,
       profile: state.profile,
-      savedOutfits: state.savedOutfits
+      savedOutfits: state.savedOutfits,
+      schedule: state.schedule
     };
     const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -5808,11 +7262,12 @@ function bindEvents() {
     try {
       const txt = await f.text();
       const data = JSON.parse(txt);
-      if (Array.isArray(data.wardrobe)) state.wardrobe = data.wardrobe;
+      if (Array.isArray(data.wardrobe)) state.wardrobe = data.wardrobe.map((x, i) => migrateItem(x, i));
       if (data.profile) state.profile = data.profile;
       if (Array.isArray(data.savedOutfits)) state.savedOutfits = data.savedOutfits;
+      if (data.schedule && typeof data.schedule === 'object') state.schedule = data.schedule;
       await persistAll();
-      renderWardrobe(); renderProfileForm(); renderSavedOutfits(); generateOutfits();
+      renderWardrobe(); renderProfileForm(); renderSavedOutfits(); renderWashBadge(); generateOutfits();
       closeModal('settingsModal');
       showToast('备份导入成功 🎉', 'mint');
     } catch {
@@ -5820,10 +7275,11 @@ function bindEvents() {
     }
   };
   $('#btnRestoreDemo').onclick = async () => {
-    state.wardrobe = makeDemoWardrobe();
+    state.wardrobe = makeDemoWardrobe().map((x, i) => migrateItem(x, i));
     state.profile = defaultProfile();
+    state.schedule = makeDefaultSchedule();
     await persistAll();
-    renderWardrobe(); renderProfileForm(); generateOutfits();
+    renderWardrobe(); renderProfileForm(); renderWashBadge(); generateOutfits();
     closeModal('settingsModal');
     showToast('已恢复 26 件示例衣柜与默认风格', 'pink');
   };
@@ -5839,21 +7295,34 @@ function bindEvents() {
 
 async function initApp() {
   await StoreDB.init();
-  const [savedW, savedP, savedO, savedWeather, savedApi] = await Promise.all([
+  const [savedW, savedP, savedO, savedSched, savedSkipDirty, savedWeather, savedApi] = await Promise.all([
     StoreDB.get('wardrobe'),
     StoreDB.get('profile'),
     StoreDB.get('savedOutfits'),
+    StoreDB.get('schedule'),
+    StoreDB.get('skipDirty'),
     StoreDB.get('weather'),
     StoreDB.get('apiConfig')
   ]);
 
-  state.wardrobe = Array.isArray(savedW) && savedW.length ? savedW : makeDemoWardrobe();
+  const rawW = Array.isArray(savedW) && savedW.length ? savedW : makeDemoWardrobe();
+  state.wardrobe = rawW.map((x, i) => migrateItem(x, i));
   state.profile = savedP || defaultProfile();
   state.savedOutfits = Array.isArray(savedO) ? savedO : [];
+  state.schedule = savedSched && typeof savedSched === 'object' ? savedSched : makeDefaultSchedule();
+  state.skipDirty = typeof savedSkipDirty === 'boolean' ? savedSkipDirty : true;
   state.weather = savedWeather || defaultWeather();
+  if (!state.weather.daily7) {
+    state.weather.daily7 = makeWeeklyForecast(state.weather.temp, state.weather.min, state.weather.max, state.weather.rain, state.weather.code);
+  }
   state.apiConfig = savedApi || { type: 'local', endpoint: '', model: '', key: '' };
 
-  if (!savedW) await persistAll();
+  if ($('#chkSkipDirty')) {
+    $('#chkSkipDirty').checked = state.skipDirty;
+    $('#skipDirtyWrap')?.classList.toggle('selected-mint', state.skipDirty);
+  }
+
+  if (!savedW || !savedSched) await persistAll();
 
   bindEvents();
   renderScenarioPresets();
@@ -5862,6 +7331,7 @@ async function initApp() {
   renderWardrobe();
   renderProfileForm();
   renderSavedOutfits();
+  renderWashBadge();
   parseAndGenerateOutfits();
 }
 
